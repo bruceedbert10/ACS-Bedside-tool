@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS Bedside</title>
+<meta name="claude:search" content="Alat bantu bedside untuk sindrom koroner akut (ACS) berdasarkan ESC 2023: timer kontak medis pertama dan EKG 10 menit, kriteria STEMI dan ekuivalennya, stabilisasi awal, keputusan reperfusi dan dosis fibrinolitik berdasarkan berat badan, algoritma troponin 0/1 jam dan 0/2 jam, waktu strategi invasif NSTE-ACS, dosis antitrombotik dengan penyesuaian ginjal, checklist pulang, dan log waktu yang bisa disalin. Mirip kalkulator protokol nyeri dada IGD.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5c0a17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACS Bedside">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a0c);--ink:light-dark(#1b0f12,#f7ecee);--mut:light-dark(#6b5a5e,#b9a6aa);--line:light-dark(#eed6da,#3a2328);--card:light-dark(#fff7f8,#1d1114);--red:light-dark(#b3122b,#ff5a6e);--deep:#5c0a17;--pink:light-dark(#fde8eb,#2c141a);--ok:light-dark(#0f766e,#4fd1c5);--okbg:light-dark(#e3f5f3,#0f2b29);--warn:light-dark(#a15c07,#f5b955);--warnbg:light-dark(#fff3dc,#2e2310);--no:light-dark(#b3122b,#ff6b7d);--nobg:light-dark(#fde3e7,#33141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:24px;margin:8px 0 12px}h3{font-size:18px;margin:18px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.b{display:inline-block;font-weight:700;padding:2px 8px;border-radius:999px;font-size:13px}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.no{background:var(--nobg);color:var(--no)}
+.box{border-radius:14px;padding:14px 16px;margin:10px 0;border:1px solid var(--line);background:var(--card)}
+.box.ok{border-color:var(--ok)}.box.warn{border-color:var(--warn)}.box.no{border-color:var(--no)}
+.box.ok,.box.warn,.box.no{color:var(--ink)}
+.box b.t{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:19px;margin-bottom:4px}
+.box.ok b.t{color:var(--ok)}.box.warn b.t{color:var(--warn)}.box.no b.t{color:var(--no)}
+.mut{color:var(--mut);font-size:14px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:16px 16px}
+header .w{display:grid;gap:14px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;padding-top:18px;padding-bottom:18px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 0;color:#f3c9d0;font-size:15px}
+.clk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.clk div{background:rgba(0,0,0,.25);border-radius:14px;padding:10px 12px}
+.clk small{display:block;color:#f3c9d0;font-size:13px}
+.clk strong{font:700 clamp(26px,4vw,36px)/1.1 "Inter Tight",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clk em{display:block;font-style:normal;font-size:13px;color:#ffd7dd;min-height:18px}
+.hb{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.hb button{background:#fff;color:var(--deep);border:0}
+.hb button.gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+#dxchip{background:#ff5a6e;color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;display:none}
+@media(max-width:760px){header .w{grid-template-columns:1fr}}
+</style>
+<header><div class="w">
+  <div>
+    <h1>ACS Bedside</h1>
+    <p>Protokol sindrom koroner akut · ESC 2023 / PNPK 2026 · dari dokumen ACS Care Guide</p>
+    <p style="margin-top:8px"><span id="dxchip"></span></p>
+  </div>
+  <div class="clk">
+    <div><small>Sejak FMC</small><strong id="tFmc">--:--</strong><em id="tFmcN">Tekan "Mulai FMC"</em></div>
+    <div><small>FMC → EKG (target ≤10 mnt)</small><strong id="tEcg">--:--</strong><em id="tEcgN"></em></div>
+  </div>
+  <div class="hb">
+    <button id="bFmc">Mulai FMC</button>
+    <button id="bEcg">EKG 12 sadapan selesai</button>
+    <button id="bReset" class="gh">Kasus baru</button>
+    <button id="bInstall" class="gh" hidden>Pasang aplikasi</button>
+  </div>
+</div></header>
+
+<style>
+#pt{background:var(--pink);border-bottom:1px solid var(--line)}
+#pt .w{padding-top:12px;padding-bottom:12px}
+.pg{display:grid;gap:8px 10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.pg label{font-size:13px;color:var(--mut);font-weight:600}
+.pg .x{display:flex;gap:14px;flex-wrap:wrap;grid-column:1/-1;font-size:15px}
+.pg .x label{color:var(--ink);font-weight:500;display:flex;gap:6px;align-items:center}
+.pg .x input{width:20px;height:20px;min-height:20px;accent-color:var(--red)}
+#crcl{font-size:13px;color:var(--mut)}
+</style>
+<section id="pt"><div class="w">
+  <div class="pg">
+    <div><label for="p-age">Usia (th)</label><input id="p-age" data-k="age" type="number" inputmode="numeric"></div>
+    <div><label for="p-sex">Jenis kelamin</label><select id="p-sex" data-k="sex"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+    <div><label for="p-wt">Berat (kg)</label><input id="p-wt" data-k="wt" type="number" inputmode="decimal"></div>
+    <div><label for="p-scr">Kreatinin (mg/dL)</label><input id="p-scr" data-k="scr" type="number" step="0.01" inputmode="decimal"></div>
+    <div><label for="p-egfr">eGFR/CrCl (mL/mnt)</label><input id="p-egfr" data-k="egfr" type="number" inputmode="decimal" placeholder="otomatis dari kreatinin"></div>
+    <div><label for="p-sbp">TD sistolik</label><input id="p-sbp" data-k="sbp" type="number" inputmode="numeric"></div>
+    <div><label for="p-spo2">SpO₂ (%)</label><input id="p-spo2" data-k="spo2" type="number" inputmode="numeric"></div>
+    <div><label for="p-onset">Onset nyeri (jam lalu)</label><input id="p-onset" data-k="onset" type="number" step="0.5" inputmode="decimal"></div>
+    <div><label for="p-pde5">Inhibitor PDE5</label><select id="p-pde5" data-k="pde5"><option value="none">Tidak ada</option><option value="sil">Sildenafil/vardenafil &lt;24 jam</option><option value="tad">Tadalafil &lt;48 jam</option></select></div>
+    <div class="x">
+      <label><input type="checkbox" data-k="strokeTia">Riwayat stroke/TIA</label>
+      <label><input type="checkbox" data-k="ich">Riwayat ICH</label>
+      <label><input type="checkbox" data-k="oac">Memakai antikoagulan oral</label>
+      <label><input type="checkbox" data-k="af">Fibrilasi atrium</label>
+      <label><input type="checkbox" data-k="rv">Infark ventrikel kanan</label>
+      <label><input type="checkbox" data-k="ahf">Gagal jantung akut</label>
+    </div>
+  </div>
+  <div id="crcl"></div>
+</div></section>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:999px;font-size:15px}
+nav a[aria-current]{background:var(--red);color:#fff}
+main{padding-bottom:60px}
+main>section{display:none}main>section.on{display:block}
+</style>
+<nav><div class="w scroll" id="tabs">
+  <a href="#triase">1 Triase & EKG</a><a href="#stabil">2 Stabilisasi</a><a href="#stemi">3 STEMI</a><a href="#nste">4 NSTE-ACS</a><a href="#dosis">Dosis</a><a href="#pulang">Pulang</a><a href="#log">Log & ringkasan</a>
+</div></nav>
+
+<main class="w">
+
+<section id="v-triase">
+  <h2>Triase dan EKG dalam 10 menit</h2>
+  <div class="g">
+    <div class="box">
+      <b class="t">Kriteria elevasi ST pasien ini</b>
+      <div id="steThr"></div>
+      <p class="mut">Elevasi ST baru di titik J pada ≥2 sadapan berdekatan, tanpa LVH/LBBB.</p>
+    </div>
+    <div class="box">
+      <b class="t">Ingat</b>
+      <ul>
+        <li>Klasifikasikan nyeri: kardiak, mungkin kardiak, non-kardiak. Hindari istilah "atipikal". Sesak, nyeri epigastrium, nyeri lengan/leher/rahang = ekuivalen nyeri dada.</li>
+        <li>Nyeri hilang dengan GTN <b>tidak</b> memastikan ACS. Hilang total + normalisasi ST setelah GTN → curigai vasospasme; ulang EKG.</li>
+        <li>STEMI inferior atau EKG standar tidak konklusif dengan gejala berlanjut → tambah <b>V3R–V4R</b> dan <b>V7–V9</b>.</li>
+        <li>Tanpa mesin EKG di layanan primer → stabilisasi lalu rujuk segera.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Singkirkan diagnosis banding yang mengancam nyawa</h3>
+  <div class="chk" id="mimics"></div>
+
+  <h3>Pola EKG → pilih jalur</h3>
+  <table class="stack">
+    <thead><tr><th>Pola</th><th>Kriteria</th><th>Makna</th><th>Jalur</th></tr></thead>
+    <tbody id="ecgTbl"></tbody>
+  </table>
+</section>
+
+<section id="v-stabil">
+  <h2>Stabilisasi awal</h2>
+  <p class="mut">Rekomendasi menyesuaikan data pasien di atas. Tekan "Catat" untuk mencatat waktu pemberian ke log.</p>
+  <div id="stab"></div>
+</section>
+
+<section id="v-stemi">
+  <h2>STEMI: strategi reperfusi</h2>
+  <div class="g">
+    <div>
+      <label class="mut" for="dtpci"><b>Perkiraan waktu diagnosis → PCI (menit)</b></label>
+      <input id="dtpci" type="number" inputmode="numeric" placeholder="mis. 90">
+      <div class="chk" style="margin-top:8px">
+        <label><input type="checkbox" id="ongoing">Iskemia berlanjut, hemodinamik/elektrik tidak stabil, atau aritmia mengancam nyawa</label>
+      </div>
+    </div>
+    <div id="reperf"></div>
+  </div>
+
+  <h3>Kontraindikasi fibrinolisis</h3>
+  <div class="g">
+    <div><b>Absolut</b><div class="chk" id="ciAbs"></div></div>
+    <div><b>Relatif</b><div class="chk" id="ciRel"></div></div>
+  </div>
+
+  <h3>Dosis fibrinolitik (dihitung dari berat dan usia)</h3>
+  <div id="lytics"></div>
+
+  <h3>Ko-terapi wajib bersama fibrinolisis</h3>
+  <div id="cotx"></div>
+
+  <h3>Setelah fibrinolisis</h3>
+  <div class="box" id="lysBox"></div>
+
+  <h3>Catatan PCI primer</h3>
+  <ul>
+    <li>Akses radial (I A) dan DES (I A). Langsung ke cath lab, lewati IGD (I B).</li>
+    <li>Metoprolol IV dapat dipertimbangkan saat datang pada pasien yang akan PCI primer bila TDS &gt;120 mmHg, tanpa gagal jantung akut, tanpa kontraindikasi (IIa A). <span id="metoNote"></span></li>
+    <li>Multivessel: revaskularisasi komplit saat PCI indeks atau dalam 45 hari bila stabil (I A). Syok kardiogenik: hanya IRA saat prosedur indeks (I B).</li>
+  </ul>
+</section>
+
+<section id="v-nste">
+  <h2>NSTE-ACS</h2>
+  <h3>Troponin hs — algoritma ESC 0/1 jam dan 0/2 jam</h3>
+  <div class="g">
+    <div>
+      <label class="mut" for="assay"><b>Assay</b></label>
+      <select id="assay"></select>
+      <div class="g" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><label class="mut" for="alg"><b>Algoritma</b></label><select id="alg"><option value="h1">0 jam / 1 jam</option><option value="h2">0 jam / 2 jam</option></select></div>
+        <div><label class="mut" for="t0"><b>0 jam (ng/L)</b></label><input id="t0" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label class="mut" for="t1"><b>Sampel ke-2 (ng/L)</b></label><input id="t1" type="number" step="0.1" inputmode="decimal"></div>
+      </div>
+      <p class="mut">Jam 0 dan jam 1/2 = waktu <b>pengambilan darah</b>, bukan waktu hasil keluar. Target hasil ≤60 menit. Laporkan "meningkat/tidak meningkat", bukan positif/negatif.</p>
+    </div>
+    <div id="trop"></div>
+  </div>
+  <details class="box"><summary><b>Enam catatan pemakaian algoritma</b></summary>
+    <ol>
+      <li>Pakai hanya setelah STEMI dan mimik yang mengancam nyawa disingkirkan.</li>
+      <li>Rule-out satu sampel 0 jam hanya sah bila nyeri dada mulai &gt;3 jam sebelumnya.</li>
+      <li>Jam 0 dan jam 1 mengacu pada waktu pengambilan darah.</li>
+      <li>Bila sampel 1 jam (±10 mnt) terlewat, ambil sampel 2 jam dan pakai algoritma 0/2 jam.</li>
+      <li>Ulang di jam ke-3 bila zona observasi atau datang sangat dini (&lt;2 jam) (I B).</li>
+      <li>Sekitar 1% mengalami kenaikan troponin terlambat — ulang bila nyeri kambuh.</li>
+    </ol>
+    <p class="mut">Cut-off Roche Elecsys sesuai dokumen; cut-off assay lain dari ESC 2023 Tabel S4. URL = persentil ke-99 spesifik jenis kelamin.</p>
+  </details>
+
+  <h3>Waktu strategi invasif</h3>
+  <div class="g">
+    <div><b>Risiko sangat tinggi</b><div class="chk" id="rkVH"></div></div>
+    <div><b>Risiko tinggi</b><div class="chk" id="rkH"></div></div>
+  </div>
+  <div id="inv"></div>
+
+  <h3>Antitrombotik</h3>
+  <div class="box no"><b class="t">Jangan pre-treatment P2Y12 rutin</b>Pada NSTE-ACS dengan anatomi koroner belum diketahui dan rencana invasif dini (&lt;24 jam): Kelas III A. Pre-treatment GP IIb/IIIa juga III A (cadangkan untuk bailout/no-flow).</div>
+  <div id="nsteAC"></div>
+</section>
+
+<section id="v-dosis">
+  <h2>Dosis untuk pasien ini</h2>
+  <p class="mut" id="dosHdr"></p>
+  <table class="stack"><thead><tr><th>Obat</th><th>Dosis</th><th>Status</th><th>Catatan</th></tr></thead><tbody id="dosTbl"></tbody></table>
+</section>
+
+<section id="v-pulang">
+  <h2>Pulang dan prevensi sekunder</h2>
+  <div class="chk" id="dc"></div>
+  <h3>ACS dengan fibrilasi atrium</h3>
+  <div class="box" id="afBox"></div>
+  <h3>Perikarditis pasca-IMA</h3>
+  <ul>
+    <li>Dini (&lt;1 minggu): aspirin 500 mg tiap 8–12 jam, biasanya ≤5–7 hari.</li>
+    <li>Lambat (sindrom Dressler, 1–2 minggu): aspirin 500–1000 mg tiap 6–8 jam (tapering 250–500 mg tiap 2 minggu) + kolkisin 0,5 mg tiap 12 jam selama 3 bulan.</li>
+  </ul>
+</section>
+
+<section id="v-log">
+  <h2>Log waktu dan ringkasan</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="note" placeholder="Catatan bebas, mis. konsul kardiologi" style="flex:1 1 240px">
+    <button id="bNote">Tambah ke log</button>
+  </div>
+  <ul id="logList" style="list-style:none;padding:0"></ul>
+  <h3>Ringkasan siap salin</h3>
+  <textarea id="sum" readonly style="width:100%;min-height:260px;font:14px/1.45 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button id="bCopy">Salin ringkasan</button><span id="copied" class="mut" style="align-self:center"></span></div>
+</section>
+
+<p class="mut" style="margin-top:40px">Alat bantu keputusan berdasarkan dokumen ACS Care Guide (ESC 2023, PNPK 2026). Tidak menggantikan penilaian klinis, protokol RS setempat, dan konsultasi kardiologi. Data kasus hanya tersimpan di peramban ini.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K='acsBedside1';
+const P0={age:'',sex:'L',wt:'',scr:'',egfr:'',sbp:'',spo2:'',onset:'',pde5:'none',strokeTia:false,ich:false,oac:false,af:false,rv:false,ahf:false};
+const S0=()=>({p:{...P0},fmc:null,ecg:null,dx:'',lys:null,stres:'',dtpci:'',ongoing:false,assay:'roche',alg:'h1',t0:'',t1:'',chk:{},log:[]});
+let S=S0();
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.p)S={...S0(),...s,p:{...P0,...s.p}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const num=v=>(v===''||v==null||isNaN(+v))?null:+v;
+const f=n=>(Math.round(n*10)/10).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=t=>{const d=new Date(t);return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
+const addLog=txt=>{S.log.push({t:Date.now(),txt});save();renderLog()};
+
+/* ---- data ---- */
+const MIMICS=['Diseksi aorta','Emboli paru','Pneumotoraks tension'];
+const ECG=[
+ ['Classic STEMI','Elevasi ST baru titik J ≥2 sadapan berdekatan (lihat ambang di atas).','Jalur reperfusi segera','stemi'],
+ ['MI posterior','Depresi ST V1–V3 (sering dengan T terminal tegak) + elevasi ST ≥0,5 mm di V7–V9.','Oklusi LCx/RCA — tatalaksana sebagai STEMI','stemi'],
+ ['Tanda de Winter','Depresi ST upsloping 1–3 mm di titik J V1–V6 berlanjut ke T tinggi, positif, simetris.','Oklusi LAD proksimal — tatalaksana sebagai STEMI','stemi'],
+ ['LBBB / RBBB','Kriteria BBB tipikal (bantu dengan kriteria Sgarbossa pada LBBB).','Bila kecurigaan iskemia berlanjut tinggi → tatalaksana sebagai STEMI','stemi'],
+ ['Left main / multivessel','Depresi ST ≥1 mm di ≥6 sadapan (inferolateral) + elevasi ST di aVR dan/atau V1.','Iskemia LM kritis atau multivessel','nste-vh'],
+ ['Tanda Wellens','Titik J isoelektrik/elevasi minimal (<1 mm) + T bifasik (tipe A) atau T inversi dalam simetris (tipe B) di V2–V3.','Stenosis LAD proksimal kritis — strategi invasif segera','nste-vh'],
+ ['Tanpa elevasi ST','Normal, depresi ST, atau inversi T.','Lanjut ke troponin hs dan stratifikasi risiko','nste']
+];
+const CI_ABS=['Riwayat ICH atau stroke tanpa sebab jelas','Stroke iskemik <6 bulan (ESC) / <3 bulan','Tumor, kerusakan SSP, atau AVM','Trauma mayor/operasi/cedera kepala <1 bulan (atau 3 minggu)','Perdarahan GI <1 bulan','Gangguan perdarahan diketahui (kecuali menstruasi)','Diseksi aorta','Pungsi vaskular tak-terkompresi dalam 24 jam'];
+const CI_REL=['TIA <6 bulan','Antikoagulan oral','Hamil atau ≤1 minggu pascapersalinan','Hipertensi refrakter (TDS >180 dan/atau TDD >110)','Penyakit hati lanjut','Endokarditis infektif','Ulkus peptikum aktif','RJP lama/traumatik'];
+const RK_VH=['Hemodinamik tidak stabil atau syok kardiogenik','Nyeri dada berulang/refrakter','Aritmia mengancam nyawa','Komplikasi mekanik','Gagal jantung akut akibat iskemia berlanjut','Perubahan ST/T dinamis berulang (terutama elevasi ST intermiten)'];
+const RK_H=['NSTEMI terkonfirmasi dengan algoritma hs-cTn','Perubahan ST/T dinamis','Elevasi ST transien','Skor GRACE >140'];
+const DC=[
+ ['DAPT default 12 bulan','Aspirin 75–100 mg + ticagrelor/prasugrel (I A). Bila dihentikan untuk CABG, lanjutkan pascaoperasi hingga ≥12 bulan (I C).'],
+ ['De-eskalasi','Bebas kejadian dan bukan risiko iskemik tinggi setelah 3–6 bulan DAPT → stop aspirin, lanjut monoterapi P2Y12 (IIa A). HBR (mis. PRECISE-DAPT ≥25) → DAPT 1 bulan (IIb B). Jangan de-eskalasi dalam 30 hari pertama (III B).'],
+ ['Risiko trombotik tinggi >12 bulan','Pertimbangkan tambah ticagrelor 60 mg 2×/hari atau rivaroksaban 2,5 mg 2×/hari pada aspirin.'],
+ ['Statin intensitas tinggi sejak masuk','Atorvastatin 40–80 mg atau rosuvastatin 20–40 mg, apa pun LDL awal (I A). Target LDL-C <55 mg/dL (<1,4 mmol/L) dan turun ≥50%; <40 mg/dL bila kejadian berulang dalam 2 tahun.'],
+ ['Ezetimibe / PCSK9i','Statin + ezetimibe 10 mg sejak rawat inap bila target sulit dicapai (IIa B), atau tambah ezetimibe → PCSK9i pada 4–6 minggu.'],
+ ['Beta-blocker','Semua ACS dengan LVEF ≤40%, dengan atau tanpa gejala gagal jantung (I A).'],
+ ['ACEi / ARB','LVEF ≤40%, gejala gagal jantung, diabetes, hipertensi, atau CKD (I A).'],
+ ['MRA','LVEF ≤40% dengan gagal jantung atau diabetes (I A).'],
+ ['PPI','Bila risiko perdarahan GI tinggi (I A). Hindari omeprazol bila memakai klopidogrel.'],
+ ['Berhenti merokok','Menurunkan IMA berulang 30–40% dan mortalitas 35–45%.'],
+ ['Rehabilitasi jantung','Kelas I A.'],
+ ['Vaksin influenza tahunan','Kelas I A.']
+];
+/* hs-cTn: [very low 0h, low 0h, delta no-change, high 0h, delta rule-in], URL [P,L] */
+const AS={
+ roche:{n:'hs-cTnT Elecsys (Roche)',h1:[5,12,3,52,5],h2:[5,14,4,52,10],u:[9,17]},
+ abbott:{n:'hs-cTnI Architect (Abbott)',h1:[4,5,2,64,6],h2:[4,6,2,64,15],u:[16,34]},
+ beckman:{n:'hs-cTnI Access (Beckman Coulter)',h1:[4,5,4,50,15],h2:[4,5,5,50,20],u:[11,20]},
+ centaur:{n:'hs-cTnI Centaur (Siemens)',h1:[3,6,3,120,12],h2:[3,8,7,120,20],u:[40,58]},
+ atellica:{n:'hs-cTnI Atellica (Siemens)',h1:[4,6,3,120,12],h2:null,u:[39,54]},
+ vitros:{n:'hs-cTnI Vitros (Ortho)',h1:[1,2,1,40,4],h2:[1,2,3,40,5],u:[9,12]}
+};
+
+/* ---- derived ---- */
+const crcl=()=>{const p=S.p,a=num(p.age),w=num(p.wt),c=num(p.scr);if(a==null||w==null||!c)return null;return (140-a)*w/(72*c)*(p.sex==='P'?.85:1)};
+const renal=()=>{const e=num(S.p.egfr);return e!=null?e:crcl()};
+const chk=k=>!!S.chk[k];
+const absCI=()=>CI_ABS.some((_,i)=>chk('ca'+i))||S.p.ich;
+const relCI=()=>CI_REL.some((_,i)=>chk('cr'+i))||S.p.oac;
+
+/* ---- builders for static checklists ---- */
+function list(el,arr,pre,fn){$(el).innerHTML=arr.map((t,i)=>`<label><input type="checkbox" data-c="${pre}${i}" ${chk(pre+i)?'checked':''}><span>${fn?fn(t):esc(t)}</span></label>`).join('')}
+list('mimics',MIMICS,'m',t=>esc(t)+' sudah disingkirkan');
+list('ciAbs',CI_ABS,'ca');list('ciRel',CI_REL,'cr');
+list('rkVH',RK_VH,'vh');list('rkH',RK_H,'hh');
+list('dc',DC,'dc',t=>`<b>${esc(t[0])}</b><br><span class="mut">${esc(t[1])}</span>`);
+$('ecgTbl').innerHTML=ECG.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><button data-ecg="${i}">${r[3]==='stemi'?'→ STEMI':'→ NSTE-ACS'}</button></td></tr>`).join('');
+$('assay').innerHTML=Object.entries(AS).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+
+/* ---- render: patient ---- */
+function renderPt(){
+ document.querySelectorAll('#pt [data-k]').forEach(el=>{const v=S.p[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else if(document.activeElement!==el)el.value=v});
+ const c=crcl();$('crcl').textContent=c!=null?`CrCl Cockcroft-Gault ≈ ${f(c)} mL/mnt${num(S.p.egfr)==null?' (dipakai untuk penyesuaian ginjal)':' — kolom eGFR diisi manual, itu yang dipakai'}`:'';
+}
+
+/* ---- render: triase ---- */
+function renderTri(){
+ const p=S.p,a=num(p.age);let v;
+ if(p.sex==='P')v='≥1,5 mm';else if(a==null)v='≥2,0 mm (pria ≥40 th) / ≥2,5 mm (pria <40 th)';else v=a<40?'≥2,5 mm':'≥2,0 mm';
+ $('steThr').innerHTML=`<p style="margin:4px 0"><b>V2–V3:</b> <span class="b no">${v}</span></p><p style="margin:4px 0"><b>Sadapan lain:</b> <span class="b no">≥1,0 mm</span></p>`;
+}
+
+/* ---- render: stabilisasi ---- */
+function row(cls,title,body,logTxt){return `<div class="box ${cls}"><b class="t">${title}</b>${body}${logTxt?`<div style="margin-top:8px"><button data-log="${esc(logTxt)}">Catat</button></div>`:''}</div>`}
+function nitrateCI(){const p=S.p,s=num(p.sbp),r=[];if(s!=null&&s<90)r.push('TDS <90 mmHg');if(p.rv)r.push('infark ventrikel kanan');if(p.pde5==='sil')r.push('inhibitor PDE5 <24 jam');if(p.pde5==='tad')r.push('tadalafil <48 jam');return r}
+function renderStab(){
+ const p=S.p,o=num(p.spo2),s=num(p.sbp);let h='';
+ h+= o==null?row('warn','Oksigen','<p>Isi SpO₂. O₂ hanya bila SaO₂ &lt;90% (I C).</p>')
+   : o<90?row('no','Oksigen: BERIKAN',`<p>SpO₂ ${o}% &lt;90% → oksigen suplemental (I C).</p>`,'Oksigen dimulai')
+   :row('ok','Oksigen: TIDAK rutin',`<p>SpO₂ ${o}% — oksigen rutin bila SaO₂ &gt;90% tidak dianjurkan (III A).</p>`);
+ h+=row('ok','Aspirin loading segera (I A)','<p><b>160–320 mg dikunyah</b> (PNPK) / 150–300 mg (ESC), sediaan non-enterik, untuk semua tersangka ACS tanpa kontraindikasi.</p>','Aspirin loading diberikan');
+ const ci=nitrateCI();
+ h+= ci.length?row('no','Nitrat: JANGAN',`<p>Kontraindikasi: ${esc(ci.join(', '))}.</p>`)
+   :row('ok','Nitrat untuk gejala','<p><b>GTN SL 0,3–0,6 mg</b> atau spray 0,4 mg; nyeri menetap setelah 3 dosis dalam 15 menit → tatalaksana darurat ACS.<br><b>GTN IV</b> mulai 10–20 µg/mnt, naik 10 µg/mnt hingga maks 400 µg/mnt (iskemia berlanjut, hipertensi, edema paru).</p><p class="mut">Pastikan tidak ada TDS &lt;90, infark RV, atau inhibitor PDE5 (tadalafil ≥48 jam).</p>','GTN diberikan');
+ h+=row('warn','Morfin IV (IIa C)','<p><b>5–10 mg IV</b> hanya untuk nyeri berat refrakter. Morfin <b>memperlambat absorpsi P2Y12 oral</b>.</p>','Morfin IV diberikan');
+ if(S.dx==='stemi'){const ok=s!=null&&s>120&&!p.ahf;h+=row(ok?'ok':'warn','Metoprolol IV (IIa A)',`<p>Untuk STEMI yang akan PCI primer bila TDS &gt;120, tanpa gagal jantung akut, tanpa kontraindikasi. ${s==null?'Isi TDS.':ok?'Pasien ini memenuhi kriteria TDS dan tanpa GJA.':'Pasien ini <b>tidak</b> memenuhi kriteria.'}</p>`)}
+ h+=row('','Anamnesis terarah','<p>O-P-Q-R-S-T. Singkirkan diseksi aorta, emboli paru, pneumotoraks tension. Layanan tanpa EKG → rujuk segera setelah stabilisasi.</p>');
+ $('stab').innerHTML=h;
+}
+
+/* ---- render: STEMI ---- */
+function tnk(w,a){if(w==null)return null;let d=w<60?30:w<70?35:w<80?40:w<90?45:50;const half=a!=null&&a>=75;return {d:half?d/2:d,full:d,half}}
+function renderStemi(){
+ const p=S.p,oh=num(p.onset),dt=num(S.dtpci),on=S.ongoing,w=num(p.wt),a=num(p.age),g=renal();let r;
+ if(oh==null)r=['warn','Isi onset nyeri','Reperfusi diindikasikan untuk STEMI/ekuivalen dengan gejala ≤12 jam (I A).'];
+ else if(oh<=12){
+  if(dt==null)r=['warn',`Onset ${f(oh)} jam — reperfusi diindikasikan (I A)`,'Isi perkiraan waktu diagnosis → PCI untuk memilih strategi.'];
+  else if(dt<120)r=['ok','PCI PRIMER',`Diagnosis→PCI ${dt} mnt (&lt;120). Akses radial + DES, langsung ke cath lab.`];
+  else if(absCI())r=['no','Fibrinolisis TERKONTRAINDIKASI',`Diagnosis→PCI ${dt} mnt (≥120) tetapi ada kontraindikasi absolut. Fibrinolisis tidak boleh diberikan — rujuk/transfer untuk PCI.`];
+  else r=['no','FIBRINOLISIS',`Diagnosis→PCI ${dt} mnt (≥120). Berikan litik segera (target 10–30 mnt), dengan DAPT + antikoagulan, lalu nilai resolusi ST pada 60–90 mnt.${relCI()?' <b>Ada kontraindikasi relatif — timbang manfaat-risiko.</b>':''}`];
+ } else if(on)r=['ok','PCI PRIMER (I C)',`Onset ${f(oh)} jam (&gt;12) dengan iskemia berlanjut / ketidakstabilan / aritmia mengancam nyawa.`];
+ else if(oh>48)r=['no','Jangan PCI rutin',`Onset ${f(oh)} jam, asimtomatik: PCI rutin pada IRA tersumbat &gt;48 jam adalah Kelas III A.`];
+ else r=['warn',`Onset ${f(oh)} jam, tanpa iskemia berlanjut`,'Di luar kriteria reperfusi darurat pada dokumen — konsultasikan kardiologi.'];
+ $('reperf').innerHTML=`<div class="box ${r[0]}"><b class="t">${r[1]}</b>${r[2]}</div>`;
+
+ const T=tnk(w,a),W=w!=null;
+ const alt=W?{b:15,i1:Math.min(.75*w,50),i2:Math.min(.5*w,35)}:null;
+ $('lytics').innerHTML=`<table class="stack"><thead><tr><th>Agen</th><th>Dosis pasien ini</th><th>Catatan</th></tr></thead><tbody>
+ <tr><td><b>Tenecteplase</b> (pilihan)</td><td>${T?`<b>${f(T.d)} mg</b> bolus IV tunggal (${f(T.d/5)} mL bila 5 mg/mL)${T.half?`<br><span class="b no">Usia ≥75: setengah dosis (penuh ${T.full} mg)</span>`:''}`:'Isi berat badan'}</td><td>30 mg &lt;60 kg · 35 mg 60–&lt;70 · 40 mg 70–&lt;80 · 45 mg 80–&lt;90 · 50 mg ≥90. Setengah dosis bila usia ≥75.</td></tr>
+ <tr><td><b>Alteplase</b></td><td>${alt?`15 mg bolus → <b>${f(alt.i1)} mg</b> dalam 30 mnt → <b>${f(alt.i2)} mg</b> dalam 60 mnt<br>Total ${f(alt.b+alt.i1+alt.i2)} mg`:'Isi berat badan'}</td><td>0,75 mg/kg (maks 50 mg) lalu 0,5 mg/kg (maks 35 mg). Lebih dipilih daripada streptokinase.</td></tr>
+ <tr><td><b>Reteplase</b></td><td>10 U + 10 U bolus IV, selang 30 mnt</td><td>Fibrin-spesifik.</td></tr>
+ <tr><td><b>Streptokinase</b></td><td>1,5 juta U IV dalam 30–60 mnt</td><td>KI bila pernah streptokinase/anistreplase. Waspada hipotensi. Antikoagulan: fondaparinux.</td></tr>
+ </tbody></table>`;
+
+ let enox;
+ if(!W)enox='Isi berat badan.';
+ else if(a!=null&&a>=75){const d=Math.min(.75*w,75);enox=`Usia ≥75: <b>tanpa bolus IV</b>; ${f(.75*w)} mg SC tiap 12 jam (2 dosis pertama maks 75 mg → <b>${f(d)} mg</b>)`}
+ else{const d=Math.min(w,100);enox=`30 mg IV bolus, 15 mnt kemudian ${f(w)} mg SC tiap 12 jam (2 dosis pertama maks 100 mg → <b>${f(d)} mg</b>)`}
+ if(W&&g!=null&&g<30)enox+=`<br><span class="b warn">eGFR ${f(g)} &lt;30: dosis SC tiap 24 jam</span>`;
+ const clop=a!=null&&a>75?'<b>LD 75 mg</b> (usia &gt;75)':'<b>LD 300 mg</b>';
+ $('cotx').innerHTML=`<table class="stack"><thead><tr><th>Obat</th><th>Dosis</th><th>Catatan</th></tr></thead><tbody>
+ <tr><td><b>Aspirin</b></td><td>150–300 mg PO (75–250 mg IV) → 75–100 mg/hari</td><td></td></tr>
+ <tr><td><b>Klopidogrel</b></td><td>${clop} → 75 mg/hari</td><td>Ticagrelor/prasugrel belum tervalidasi sebagai ko-terapi fibrinolisis.</td></tr>
+ <tr><td><b>Enoksaparin</b> (pilihan, I A)</td><td>${enox}</td><td>Hingga 8 hari atau sampai revaskularisasi.</td></tr>
+ <tr><td><b>UFH</b> (bila tanpa enoksaparin)</td><td>${W?`<b>${f(Math.min(60*w,4000))} U</b> bolus IV + <b>${f(Math.min(12*w,1000))} U/jam</b> × 24–48 jam`:'60 U/kg (maks 4000) + 12 U/kg/jam (maks 1000)'}</td><td>Target aPTT 50–70 dtk (1,5–2,0× kontrol); cek jam 3, 6, 12, 24.</td></tr>
+ <tr><td><b>Fondaparinux</b></td><td>2,5 mg IV bolus → 2,5 mg SC 1×/hari (maks 8 hari)</td><td>Hanya bersama streptokinase.</td></tr>
+ </tbody></table>`;
+
+ let lb;
+ if(!S.lys)lb=`<b class="t">Belum ada fibrinolisis tercatat</b><button id="bLys">Fibrinolitik diberikan sekarang</button>`;
+ else{const m=(Date.now()-S.lys)/60000;
+  lb=`<b class="t">Fibrinolitik diberikan ${hm(S.lys)} · <span id="tLys">${mmss(Date.now()-S.lys)}</span> lalu</b><p>${m<60?`Nilai resolusi ST mulai menit ke-60 (${hm(S.lys+36e5)}–${hm(S.lys+54e5)}).`:'Waktunya menilai resolusi ST pada EKG ulang.'}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button data-st="lt">Resolusi ST &lt;50%</button><button data-st="ge">Resolusi ST ≥50%</button></div>`;
+  if(S.stres==='lt')lb+=`<div class="box no"><b class="t">PCI PENYELAMATAN (I A)</b>Jangan ulang fibrinolisis.</div>`;
+  if(S.stres==='ge')lb+=`<div class="box ok"><b class="t">Angiografi rutin 2–24 jam (I A)</b>Jadwalkan dalam ${hm(S.lys+72e5)} – ${hm(S.lys+864e5)}.</div>`;
+ }
+ $('lysBox').innerHTML=lb;
+ const s=num(p.sbp);$('metoNote').innerHTML=s==null?'':(s>120&&!p.ahf?'<span class="b ok">Pasien ini memenuhi</span>':'<span class="b no">Pasien ini tidak memenuhi</span>');
+}
+
+/* ---- render: NSTE ---- */
+function renderNste(){
+ const A=AS[S.assay],alg=(S.alg==='h2'&&A.h2)?'h2':'h1',c=A[alg],t0=num(S.t0),t1=num(S.t1),oh=num(S.p.onset),lab=alg==='h1'?'1 jam':'2 jam';
+ $('alg').value=alg;$('alg').options[1].disabled=!A.h2;
+ const url=A.u[S.p.sex==='P'?0:1];let r;
+ if(t0==null)r=['warn','Isi troponin 0 jam',`Rule-out: 0 jam &lt;${c[0]} (onset &gt;3 jam) atau 0 jam &lt;${c[1]} dan Δ${lab} &lt;${c[2]}. Rule-in: 0 jam ≥${c[3]} atau Δ${lab} ≥${c[4]} ng/L.`];
+ else if(t0>=c[3])r=['no','RULE-IN',`0 jam ${f(t0)} ≥${c[3]} ng/L.`];
+ else if(t0<c[0]&&oh!=null&&oh>3)r=['ok','RULE-OUT (satu sampel)',`0 jam ${f(t0)} &lt;${c[0]} ng/L dan onset ${f(oh)} jam (&gt;3 jam).`];
+ else if(t1==null)r=['warn','Ambil sampel kedua',`${t0<c[0]?(oh==null?'Isi onset — rule-out satu sampel hanya sah bila onset &gt;3 jam. ':'Onset ≤3 jam, rule-out satu sampel tidak sah. '):''}Ambil darah di ${lab} setelah sampel 0 jam.`];
+ else{const d=Math.abs(t1-t0);
+  if(d>=c[4])r=['no','RULE-IN',`Δ${lab} ${f(d)} ≥${c[4]} ng/L.`];
+  else if(t0<c[1]&&d<c[2])r=['ok','RULE-OUT',`0 jam ${f(t0)} &lt;${c[1]} dan Δ${lab} ${f(d)} &lt;${c[2]} ng/L.`];
+  else r=['warn','ZONA OBSERVASI',`Δ${lab} ${f(d)} ng/L. Ulang troponin di jam ke-3 (I B) dan pertimbangkan ekokardiografi.`];
+ }
+ const hi=Math.max(t0??0,t1??0);
+ const urlTxt=hi?`<p class="mut">Nilai tertinggi ${f(hi)} ng/L = ${f(hi/url)}× URL (${url} ng/L). ${hi>5*url?'&gt;5× URL: PPV &gt;90% untuk IMA tipe 1.':hi>url&&hi<=3*url?'≤3× URL: PPV hanya 50–60%.':''}</p>`:'';
+ $('trop').innerHTML=`<div class="box ${r[0]}"><b class="t">${r[1]}</b>${r[2]}</div>${urlTxt}`;
+
+ const vh=RK_VH.some((_,i)=>chk('vh'+i)),hh=RK_H.some((_,i)=>chk('hh'+i));
+ $('inv').innerHTML=vh?`<div class="box no"><b class="t">Invasif SEGERA &lt;2 jam (I C)</b>Ada kriteria risiko sangat tinggi.</div>`
+  :hh?`<div class="box warn"><b class="t">Invasif DINI &lt;24 jam (IIa A)</b>Ada kriteria risiko tinggi.</div>`
+  :`<div class="box"><b class="t">Belum ada kriteria risiko tinggi</b>Centang kriteria yang ada. Bila tidak ada, strategi invasif selektif sesuai penilaian klinis.</div>`;
+
+ const w=num(S.p.wt),g=renal(),W=w!=null;
+ const enx=g!=null&&g<15?['no','Tidak dianjurkan (eGFR &lt;15)']:g!=null&&g<30?['warn',`${W?f(w)+' mg':'1 mg/kg'} SC <b>1×/hari</b> (eGFR 15–29)`]:['ok',`${W?f(w)+' mg':'1 mg/kg'} SC tiap 12 jam`];
+ const fon=g!=null&&g<20?['no','Hindari (CrCl &lt;20)']:['ok','2,5 mg SC 1×/hari'];
+ $('nsteAC').innerHTML=`<p class="mut">Antikoagulan parenteral diberikan saat diagnosis (I A). Hindari crossover UFH ↔ LMWH.</p>
+ <table class="stack"><thead><tr><th>Antikoagulan</th><th>Dosis pasien ini</th><th>Catatan</th></tr></thead><tbody>
+ <tr><td><b>UFH</b></td><td>${W?`Bolus ${f(Math.min(60*w,5000))}–${f(Math.min(70*w,5000))} IU + ${f(Math.min(12*w,1000))}–${f(Math.min(15*w,1000))} IU/jam`:'60–70 IU/kg (maks 5000) + 12–15 IU/kg/jam (maks 1000)'}</td><td>aPTT 1,5–2,5×. Tanpa penyesuaian ginjal; pilihan bila eGFR &lt;15.</td></tr>
+ <tr><td><b>Enoksaparin</b></td><td><span class="b ${enx[0]}">${enx[0]==='no'?'KI':'OK'}</span> ${enx[1]}</td><td>Saat PCI: tanpa tambahan bila dosis terakhir &lt;8 jam; 0,3 mg/kg IV bila &gt;8 jam${W?` (${f(.3*w)} mg)`:''}.</td></tr>
+ <tr><td><b>Fondaparinux</b></td><td><span class="b ${fon[0]}">${fon[0]==='no'?'KI':'OK'}</span> ${fon[1]}</td><td>Profil efikasi-keamanan terbaik bila angiografi &lt;24 jam tidak direncanakan (I B). Wajib bolus UFH saat PCI.</td></tr>
+ </tbody></table>`;
+}
+
+/* ---- render: dosis ---- */
+function renderDos(){
+ const p=S.p,w=num(p.wt),a=num(p.age),g=renal(),W=w!=null,rows=[];
+ const add=(n,d,st,note)=>rows.push(`<tr><td><b>${n}</b></td><td>${d}</td><td>${st?`<span class="b ${st[0]}">${st[1]}</span>`:''}</td><td>${note}</td></tr>`);
+ $('dosHdr').textContent=`Berat ${W?f(w)+' kg':'—'} · usia ${a??'—'} th · fungsi ginjal ${g!=null?f(g)+' mL/mnt':'—'}`;
+ add('Aspirin','LD 160–320 mg kunyah (PNPK) / 150–300 mg (ESC); IV 75–250 mg. MD 75–100 mg/hari',['ok','OK'],'Tanpa penyesuaian ginjal. PPI bila risiko GI tinggi.');
+ let st=['ok','OK'],nt=[];if(p.ich){st=['no','KI'];nt.push('riwayat ICH')}if(g!=null&&g<15){st=['no','Tidak dianjurkan'];nt.push('eGFR &lt;15')}if(p.oac){if(st[0]==='ok')st=['warn','Hindari'];nt.push('jangan dalam triple therapy')}
+ add('Ticagrelor','LD 180 mg → 90 mg 2×/hari (&gt;12 bln: 60 mg 2×/hari)',st,(nt.length?nt.join('; ')+'. ':'')+'Dispnea ~17%; transfusi trombosit tidak efektif.');
+ st=['ok','OK'];nt=[];if(p.strokeTia){st=['no','KI'];nt.push('riwayat stroke/TIA')}if(g!=null&&g<15){st=['no','Tidak dianjurkan'];nt.push('eGFR &lt;15')}if(p.oac){if(st[0]==='ok')st=['warn','Hindari'];nt.push('jangan dalam triple therapy')}
+ const pm=(w!=null&&w<60)||(a!=null&&a>=75);
+ add('Prasugrel',`LD 60 mg → <b>${pm?'5':'10'} mg</b> 1×/hari${pm?' (BB &lt;60 kg atau usia ≥75)':''}. Opsi PNPK dosis rendah: LD 20 mg → 3,75 mg`,st,(nt.length?nt.join('; ')+'. ':'')+'Hanya setelah anatomi koroner diketahui.');
+ add('Klopidogrel',`LD 300–600 mg → 75 mg/hari. Dengan fibrinolisis: LD ${a!=null&&a>75?'<b>75 mg</b> (usia &gt;75)':'300 mg'}`,p.oac?['ok','Pilihan dengan OAC']:['ok','OK'],'Bila ticagrelor/prasugrel tak tersedia/KI, dengan OAC, atau lansia/HBR. Hindari omeprazol.');
+ add('Cangrelor',W?`Bolus <b>${f(30*w)} µg</b> + infus <b>${f(4*w)} µg/mnt</b> ≥2 jam / selama PCI`:'30 µg/kg bolus + 4 µg/kg/mnt',null,'P2Y12-naif saat PCI. Transisi: ticagrelor 180 mg kapan saja; klopidogrel 600 mg / prasugrel 60 mg setelah infus dihentikan.');
+ add('UFH (NSTE pra-PCI)',W?`Bolus ${f(Math.min(60*w,5000))}–${f(Math.min(70*w,5000))} IU + ${f(Math.min(12*w,1000))}–${f(Math.min(15*w,1000))} IU/jam`:'60–70 IU/kg (maks 5000) + 12–15 IU/kg/jam (maks 1000)',['ok','OK'],'aPTT 1,5–2,5×.');
+ add('UFH selama PCI',W?`${f(70*w)}–${f(100*w)} IU`:'70–100 IU/kg',['ok','OK'],'');
+ add('UFH + fibrinolisis',W?`${f(Math.min(60*w,4000))} U + ${f(Math.min(12*w,1000))} U/jam × 24–48 jam`:'60 U/kg (maks 4000) + 12 U/kg/jam (maks 1000)',['ok','OK'],'aPTT 50–70 dtk.');
+ add('Enoksaparin (NSTE)',`${W?f(w)+' mg':'1 mg/kg'} SC ${g!=null&&g<30&&g>=15?'1×/hari':'tiap 12 jam'}`,g!=null&&g<15?['no','Tidak dianjurkan']:g!=null&&g<30?['warn','eGFR 15–29: 1×/hari']:['ok','OK'],'');
+ add('Fondaparinux','2,5 mg SC 1×/hari',g!=null&&g<20?['no','Hindari CrCl &lt;20']:['ok','OK'],'Tambah bolus UFH saat PCI. Kelas III B pada PCI primer STEMI.');
+ const br=g==null?'1,75':g<30?'1':g<=60?'1,4':'1,75';
+ add('Bivalirudin',W?`Bolus <b>${f(.75*w)} mg</b> + <b>${f(+br.replace(',','.')*w)} mg/jam</b> (${br} mg/kg/jam) × 4 jam pasca-PCI`:'0,75 mg/kg + 1,75 mg/kg/jam',g!=null&&g<30?['warn','CKD 4–5: tidak dianjurkan (ESC Tabel S15)']:g!=null&&g<=60?['warn','eGFR 30–60: 1,4 mg/kg/jam']:['ok','OK'],'Pilihan bila riwayat HIT.');
+ const ci=nitrateCI();
+ add('GTN','SL 0,3–0,6 mg / spray 0,4 mg (maks 3 dosis/15 mnt); IV 10–20 µg/mnt, +10 hingga maks 400 µg/mnt',ci.length?['no','KI']:['ok','OK'],ci.length?esc(ci.join(', ')):'');
+ add('Morfin IV','5–10 mg',['warn','IIa C'],'Hanya nyeri berat refrakter; memperlambat P2Y12 oral.');
+ add('Statin','Atorvastatin 40–80 mg atau rosuvastatin 20–40 mg ± ezetimibe 10 mg',['ok','Mulai saat masuk'],'');
+ $('dosTbl').innerHTML=rows.join('');
+}
+
+/* ---- render: pulang/AF ---- */
+function renderDc(){
+ $('afBox').className='box'+(S.p.af||S.p.oac?' warn':'');
+ $('afBox').innerHTML=`${S.p.af||S.p.oac?'<b class="t">Berlaku untuk pasien ini</b>':''}<p><b>Triple therapy</b> (DOAC + aspirin + klopidogrel) ≤1 minggu (hingga 1 bulan bila risiko iskemik tinggi) → <b>dual</b> (DOAC + klopidogrel) hingga 12 bulan (6 bulan bila HBR) → <b>OAC saja</b> (I A/B).</p><p><b>Jangan pakai ticagrelor atau prasugrel dalam triple therapy (III C).</b></p>`;
+}
+
+/* ---- render: log & summary ---- */
+function renderLog(){
+ $('logList').innerHTML=S.log.slice().reverse().map((l,i)=>`<li style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><b style="font-variant-numeric:tabular-nums">${hm(l.t)}</b><span style="flex:1">${esc(l.txt)}</span><button data-del="${S.log.length-1-i}" aria-label="Hapus">✕</button></li>`).join('')||'<li class="mut">Belum ada catatan.</li>';
+ const p=S.p,g=renal(),L=[];
+ const n=new Date();L.push(`RINGKASAN ACS — ${n.toLocaleDateString('id-ID')} ${hm(n)}`);
+ L.push(`Pasien: ${p.sex==='P'?'P':'L'}, ${p.age||'-'} th, ${p.wt||'-'} kg, fungsi ginjal ${g!=null?f(g)+' mL/mnt':'-'}, TDS ${p.sbp||'-'}, SpO2 ${p.spo2?p.spo2+'%':'-'}, onset ${p.onset?p.onset+' jam':'-'}`);
+ const fx=[p.strokeTia&&'riw. stroke/TIA',p.ich&&'riw. ICH',p.oac&&'OAC',p.af&&'AF',p.rv&&'infark RV',p.ahf&&'GJA',p.pde5!=='none'&&'PDE5i'].filter(Boolean);if(fx.length)L.push('Faktor: '+fx.join(', '));
+ L.push(`Diagnosis kerja: ${S.dx==='stemi'?'STEMI/ekuivalen':S.dx==='nste'?'NSTE-ACS':'-'}`);
+ if(S.fmc)L.push(`FMC ${hm(S.fmc)}${S.ecg?` · EKG ${hm(S.ecg)} (${Math.round((S.ecg-S.fmc)/60000)} mnt)`:''}`);
+ const rp=$('reperf').querySelector('b.t');if(S.dx==='stemi'&&rp)L.push('Reperfusi: '+rp.textContent);
+ if(S.lys)L.push(`Fibrinolitik ${hm(S.lys)}${S.stres?` · resolusi ST ${S.stres==='ge'?'≥50%':'<50% → PCI penyelamatan'}`:''}`);
+ const tr=$('trop').querySelector('b.t');if(S.dx!=='stemi'&&num(S.t0)!=null&&tr)L.push(`Troponin (${AS[S.assay].n}, ${S.alg==='h2'?'0/2 jam':'0/1 jam'}): 0j ${S.t0}${S.t1?', ke-2 '+S.t1:''} ng/L → ${tr.textContent}`);
+ const iv=$('inv').querySelector('b.t');if(S.dx==='nste'&&iv)L.push('Strategi invasif: '+iv.textContent);
+ if(S.log.length){L.push('Log:');S.log.forEach(l=>L.push(`- ${hm(l.t)} ${l.txt}`))}
+ $('sum').value=L.join('\n');
+}
+
+function renderTimers(){
+ const now=Date.now();
+ $('tFmc').textContent=S.fmc?mmss(now-S.fmc):'--:--';$('tFmcN').textContent=S.fmc?'FMC '+hm(S.fmc):'Tekan "Mulai FMC"';
+ if(S.fmc){const e=(S.ecg||now)-S.fmc;$('tEcg').textContent=mmss(e);$('tEcgN').textContent=S.ecg?(e<=6e5?'✓ Target tercapai':'Melewati 10 menit'):(e>6e5?'Lewat 10 menit — EKG segera!':'Sisa '+mmss(6e5-e))}else{$('tEcg').textContent='--:--';$('tEcgN').textContent=''}
+ const tl=$('tLys');if(tl&&S.lys)tl.textContent=mmss(now-S.lys);
+ const c=$('dxchip');c.style.display=S.dx?'inline-block':'none';c.textContent=S.dx==='stemi'?'Jalur STEMI':'Jalur NSTE-ACS';
+}
+
+function renderAll(){renderPt();renderTri();renderStab();renderStemi();renderNste();renderDos();renderDc();renderLog();renderTimers()}
+
+/* ---- routing ---- */
+const VIEWS=['triase','stabil','stemi','nste','dosis','pulang','log'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'triase';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,$('tabs').parentElement.offsetTop)});
+
+/* ---- events ---- */
+$('pt').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.p[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();renderAll()});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){S.chk[c]=e.target.checked;save();renderAll()}});
+$('dtpci').addEventListener('input',e=>{S.dtpci=e.target.value;save();renderStemi();renderLog()});
+$('ongoing').addEventListener('change',e=>{S.ongoing=e.target.checked;save();renderStemi();renderLog()});
+['assay','alg','t0','t1'].forEach(id=>$(id).addEventListener('input',e=>{S[id]=e.target.value;save();renderNste();renderLog()}));
+$('bFmc').onclick=()=>{if(S.fmc&&!window.__fmcAsk){window.__fmcAsk=1;$('bFmc').textContent='Tekan lagi untuk reset FMC';setTimeout(()=>{window.__fmcAsk=0;$('bFmc').textContent='Mulai FMC'},3000);return}window.__fmcAsk=0;$('bFmc').textContent='Mulai FMC';S.fmc=Date.now();S.ecg=null;addLog('Kontak medis pertama (FMC)');renderTimers()};
+$('bEcg').onclick=()=>{S.ecg=Date.now();if(!S.fmc)S.fmc=S.ecg;addLog('EKG 12 sadapan selesai');renderTimers()};
+$('bReset').onclick=()=>{if(!window.__rsAsk){window.__rsAsk=1;$('bReset').textContent='Tekan lagi untuk menghapus kasus';setTimeout(()=>{window.__rsAsk=0;$('bReset').textContent='Kasus baru'},3000);return}window.__rsAsk=0;$('bReset').textContent='Kasus baru';S=S0();save();syncInputs();list('mimics',MIMICS,'m',t=>esc(t)+' sudah disingkirkan');list('ciAbs',CI_ABS,'ca');list('ciRel',CI_REL,'cr');list('rkVH',RK_VH,'vh');list('rkH',RK_H,'hh');list('dc',DC,'dc',t=>`<b>${esc(t[0])}</b><br><span class="mut">${esc(t[1])}</span>`);renderAll();location.hash='#triase'};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ecg!=null){const r=ECG[+b.dataset.ecg];S.dx=r[3]==='stemi'?'stemi':'nste';addLog(`EKG: ${r[0]} → jalur ${S.dx==='stemi'?'STEMI':'NSTE-ACS'}`);renderAll();location.hash=S.dx==='stemi'?'#stemi':'#nste'}
+ else if(b.dataset.log){addLog(b.dataset.log);b.textContent='Tercatat ✓'}
+ else if(b.id==='bLys'){S.lys=Date.now();S.stres='';addLog('Fibrinolitik diberikan');renderStemi();renderLog()}
+ else if(b.dataset.st){S.stres=b.dataset.st;addLog(b.dataset.st==='lt'?'Resolusi ST <50% → PCI penyelamatan':'Resolusi ST ≥50% → angiografi 2–24 jam');renderStemi();renderLog()}
+ else if(b.dataset.del!=null){S.log.splice(+b.dataset.del,1);save();renderLog()}
+});
+$('bNote').onclick=()=>{const v=$('note').value.trim();if(v){addLog(v);$('note').value=''}};
+$('note').addEventListener('keydown',e=>{if(e.key==='Enter')$('bNote').click()});
+$('bCopy').onclick=async()=>{renderLog();try{await navigator.clipboard.writeText($('sum').value);$('copied').textContent='Tersalin'}catch(e){$('sum').select();$('copied').textContent='Teks dipilih — salin manual (Ctrl/⌘+C)'}};
+
+function syncInputs(){$('dtpci').value=S.dtpci;$('ongoing').checked=!!S.ongoing;$('assay').value=S.assay;$('alg').value=S.alg;$('t0').value=S.t0;$('t1').value=S.t1;document.querySelectorAll('#pt [data-k]').forEach(el=>{const v=S.p[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
+syncInputs();route();renderAll();
+setInterval(renderTimers,1000);
+
+/* ---- PWA ---- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('bInstall').hidden=false});
+$('bInstall').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('bInstall').hidden=true};
+window.addEventListener('appinstalled',()=>{$('bInstall').hidden=true});
+}
+</script>
+</body>
+</html>
